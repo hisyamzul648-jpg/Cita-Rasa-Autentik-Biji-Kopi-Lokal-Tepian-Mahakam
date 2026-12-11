@@ -1,0 +1,1749 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kopi Mahakam Roastery | Sangrai Kopi Lokal Kalimantan Timur</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        coffee: {
+                            950: '#1A0F0A',
+                            900: '#2C1A12',
+                            800: '#3E251A',
+                            700: '#5A3828',
+                            600: '#7B4F3A',
+                            100: '#F3EAE0',
+                            50: '#FAF6F0',
+                        },
+                        caramel: {
+                            500: '#C88A4B',
+                            600: '#B07336',
+                            400: '#DDA368',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #FAF6F0;
+            color: #2C1A12;
+        }
+        h1, h2, h3, .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF6F0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #7B4F3A;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #2C1A12;
+        }
+        .fade-in {
+            animation: fadeIn 0.35s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .nav-active {
+            color: #C88A4B !important;
+            font-weight: 600;
+            border-bottom: 2px solid #C88A4B;
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen overflow-x-hidden selection:bg-caramel-500 selection:text-white">
+
+    <!-- Top Identity Banner (Akademik & Blueprint Info) -->
+    <div class="bg-coffee-950 text-coffee-100 text-xs py-2 px-4 border-b border-coffee-800">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-1 text-center sm:text-left">
+            <div class="flex items-center gap-2">
+                <span class="inline-block w-2 h-2 rounded-full bg-caramel-500 animate-pulse"></span>
+                <span><strong>Blueprint T1 UMKM:</strong> Kopi Mahakam Roastery — Samarinda, Kalimantan Timur</span>
+            </div>
+            <div class="text-caramel-400 font-medium">
+                Oleh: <strong>MUHAMMAD ZULHISYAM</strong> | NIM: <strong>2511102443162</strong> | <strong>TEKNIK SIPIL / R2</strong>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header & Navigation -->
+    <header class="sticky top-0 z-40 bg-coffee-900/95 backdrop-blur-md text-white shadow-lg border-b border-coffee-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Brand Logo -->
+                <button onclick="navigateTo('home')" class="flex items-center gap-3 text-left group focus:outline-none">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-caramel-500 to-coffee-700 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-mug-hot text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="font-serif text-xl sm:text-2xl font-bold tracking-wide text-white block leading-none">Kopi Mahakam</span>
+                        <span class="text-[11px] uppercase tracking-[0.2em] text-caramel-400 font-semibold">Roastery & Coffee Space</span>
+                    </div>
+                </button>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center space-x-7 text-sm font-medium">
+                    <button onclick="navigateTo('home')" data-nav="home" class="nav-btn py-2 text-coffee-100 hover:text-caramel-400 transition-colors nav-active">Beranda</button>
+                    <button onclick="navigateTo('profil')" data-nav="profil" class="nav-btn py-2 text-coffee-100 hover:text-caramel-400 transition-colors">Profil Usaha</button>
+                    
+                    <!-- Dropdown Katalog & Menu -->
+                    <div class="relative group">
+                        <button onclick="navigateTo('katalog', 'semua')" data-nav="katalog" class="nav-btn py-2 text-coffee-100 hover:text-caramel-400 transition-colors flex items-center gap-1.5">
+                            <span>Katalog & Menu</span>
+                            <i class="fa-solid fa-chevron-down text-[10px] transition-transform group-hover:rotate-180"></i>
+                        </button>
+                        <div class="absolute left-0 mt-1 w-56 rounded-xl bg-white text-coffee-900 shadow-xl border border-coffee-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 overflow-hidden z-50">
+                            <button onclick="navigateTo('katalog', 'beans')" class="w-full text-left px-4 py-3 text-sm hover:bg-coffee-50 flex items-center gap-3 border-b border-coffee-100">
+                                <i class="fa-solid fa-seedling text-caramel-600"></i>
+                                <div>
+                                    <p class="font-semibold">Biji Kopi Kemasan</p>
+                                    <p class="text-xs text-coffee-600">Roasted Beans Kaltim</p>
+                                </div>
+                            </button>
+                            <button onclick="navigateTo('katalog', 'menu')" class="w-full text-left px-4 py-3 text-sm hover:bg-coffee-50 flex items-center gap-3">
+                                <i class="fa-solid fa-utensils text-caramel-600"></i>
+                                <div>
+                                    <p class="font-semibold">Menu Kedai</p>
+                                    <p class="text-xs text-coffee-600">Food & Beverage Dine-In</p>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button onclick="navigateTo('blog')" data-nav="blog" class="nav-btn py-2 text-coffee-100 hover:text-caramel-400 transition-colors">Edukasi & Artikel</button>
+                    <button onclick="navigateTo('kontak')" data-nav="kontak" class="nav-btn py-2 text-coffee-100 hover:text-caramel-400 transition-colors">Kontak & Lokasi</button>
+                </nav>
+
+                <!-- Action Buttons -->
+                <div class="flex items-center gap-3">
+                    <!-- Cart / Order Bag Button -->
+                    <button onclick="toggleCartModal()" class="relative p-2.5 rounded-xl bg-coffee-800 hover:bg-coffee-700 text-coffee-100 transition-colors" title="Daftar Pesanan WA">
+                        <i class="fa-solid fa-bag-shopping text-lg"></i>
+                        <span id="cart-badge" class="absolute -top-1.5 -right-1.5 bg-caramel-500 text-white text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow">0</span>
+                    </button>
+
+                    <!-- CTA Reservation -->
+                    <button onclick="navigateTo('kontak')" class="hidden sm:inline-flex items-center gap-2 bg-caramel-500 hover:bg-caramel-600 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-md transition-all">
+                        <i class="fa-solid fa-calendar-check"></i>
+                        <span>Reservasi WFC</span>
+                    </button>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl bg-coffee-800 text-white hover:bg-coffee-700 focus:outline-none">
+                        <i id="mobile-menu-icon" class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-coffee-900 border-t border-coffee-800 px-4 pt-3 pb-5 space-y-2">
+            <button onclick="navigateTo('home'); toggleMobileMenu()" class="block w-full text-left px-4 py-2.5 rounded-lg text-coffee-100 hover:bg-coffee-800 font-medium">Beranda (Home)</button>
+            <button onclick="navigateTo('profil'); toggleMobileMenu()" class="block w-full text-left px-4 py-2.5 rounded-lg text-coffee-100 hover:bg-coffee-800 font-medium">Profil Usaha (Tentang Kami)</button>
+            <div class="pl-4 space-y-1 border-l-2 border-caramel-500 ml-4 my-1">
+                <button onclick="navigateTo('katalog', 'semua'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 rounded-lg text-sm text-caramel-400 font-semibold">Semua Katalog & Menu</button>
+                <button onclick="navigateTo('katalog', 'beans'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 rounded-lg text-sm text-coffee-100 hover:bg-coffee-800">• Biji Kopi Kemasan (Beans)</button>
+                <button onclick="navigateTo('katalog', 'menu'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 rounded-lg text-sm text-coffee-100 hover:bg-coffee-800">• Menu Kedai (Food & Beverage)</button>
+            </div>
+            <button onclick="navigateTo('blog'); toggleMobileMenu()" class="block w-full text-left px-4 py-2.5 rounded-lg text-coffee-100 hover:bg-coffee-800 font-medium">Edukasi & Artikel (Blog)</button>
+            <button onclick="navigateTo('kontak'); toggleMobileMenu()" class="block w-full text-left px-4 py-2.5 rounded-lg text-coffee-100 hover:bg-coffee-800 font-medium">Kontak & Lokasi</button>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="flex-grow">
+
+        <!-- =====================================================================
+             HALAMAN 1: HOME (BERANDA)
+        ====================================================================== -->
+        <section id="page-home" class="page-section fade-in">
+            <!-- Hero Banner -->
+            <div class="relative bg-coffee-950 text-white overflow-hidden">
+                <div class="absolute inset-0">
+                    <img src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&w=1920&q=80" 
+                         onerror="this.src='https://placehold.co/1920x900/2C1A12/FAF6F0?text=Kopi+Mahakam+Roastery'"
+                         alt="Suasana Sangrai Kopi Mahakam Roastery" 
+                         class="w-full h-full object-cover opacity-35">
+                    <div class="absolute inset-0 bg-gradient-to-r from-coffee-950 via-coffee-900/85 to-transparent"></div>
+                </div>
+
+                <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28 lg:py-32">
+                    <div class="max-w-2xl space-y-6">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-caramel-500/20 border border-caramel-500/40 text-caramel-400 text-xs sm:text-sm font-semibold">
+                            <i class="fa-solid fa-fire-flame-curved"></i>
+                            <span>Freshly Roasted in Samarinda, Kalimantan Timur</span>
+                        </div>
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight text-white">
+                            Cita Rasa Autentik <span class="text-caramel-400 italic">Biji Kopi Lokal</span> Tepian Mahakam
+                        </h1>
+                        <p class="text-base sm:text-lg text-coffee-100/90 leading-relaxed">
+                            Menghadirkan kekayaan karakter kopi nusantara dan Kalimantan Timur melalui proses sangrai presisi. Temukan biji kopi kemasan terbaik atau nikmati suasana ruang nyaman untuk bekerja & berdiskusi.
+                        </p>
+                        <div class="flex flex-wrap gap-4 pt-2">
+                            <button onclick="navigateTo('katalog', 'semua')" class="bg-caramel-500 hover:bg-caramel-600 text-white font-semibold px-6 py-3.5 rounded-xl shadow-lg hover:shadow-caramel-500/30 transition-all flex items-center gap-2">
+                                <span>Jelajahi Katalog & Menu</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                            <button onclick="navigateTo('kontak')" class="bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/25 text-white font-semibold px-6 py-3.5 rounded-xl transition-all flex items-center gap-2">
+                                <i class="fa-solid fa-laptop-file text-caramel-400"></i>
+                                <span>Reservasi Tempat WFC</span>
+                            </button>
+                        </div>
+
+                        <!-- Quick Stats -->
+                        <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/15 max-w-lg">
+                            <div>
+                                <p class="font-serif text-2xl sm:text-3xl font-bold text-caramel-400">100%</p>
+                                <p class="text-xs text-coffee-100/80">Biji Pilihan Petani</p>
+                            </div>
+                            <div>
+                                <p class="font-serif text-2xl sm:text-3xl font-bold text-caramel-400">Fresh</p>
+                                <p class="text-xs text-coffee-100/80">Sangrai Mingguan</p>
+                            </div>
+                            <div>
+                                <p class="font-serif text-2xl sm:text-3xl font-bold text-caramel-400">100 Mbps</p>
+                                <p class="text-xs text-coffee-100/80">Wi-Fi Ruang WFC</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Keunggulan Kami -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-10 relative z-10">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-white p-7 rounded-2xl shadow-lg border border-coffee-100 hover:-translate-y-1 transition-transform">
+                        <div class="w-12 h-12 rounded-xl bg-coffee-100 text-coffee-900 flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-fire text-caramel-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-coffee-900 mb-2">Sangrai Lokal Segar</h3>
+                        <p class="text-sm text-coffee-700 leading-relaxed">Dipanggang dalam batch kecil setiap minggu untuk menjaga kesegaran aroma, minyak esensial, dan profil rasa terbaik di setiap seduhan.</p>
+                    </div>
+                    <div class="bg-white p-7 rounded-2xl shadow-lg border border-coffee-100 hover:-translate-y-1 transition-transform">
+                        <div class="w-12 h-12 rounded-xl bg-coffee-100 text-coffee-900 flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-award text-caramel-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-coffee-900 mb-2">Biji Kopi Pilihan Kaltim</h3>
+                        <p class="text-sm text-coffee-700 leading-relaxed">Mengangkat potensi Liberika Kalimantan Timur dan Robusta Kutai yang dipadukan secara harmonis dengan Arabika dataran tinggi Nusantara.</p>
+                    </div>
+                    <div class="bg-white p-7 rounded-2xl shadow-lg border border-coffee-100 hover:-translate-y-1 transition-transform">
+                        <div class="w-12 h-12 rounded-xl bg-coffee-100 text-coffee-900 flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-wifi text-caramel-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-coffee-900 mb-2">Ruang Nyaman Mahasiswa & WFC</h3>
+                        <p class="text-sm text-coffee-700 leading-relaxed">Dilengkapi stopkontak di setiap sudut meja, pencahayaan hangat, koneksi internet cepat, dan harga ramah mahasiswa.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sekilas Tentang Kami -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=900&q=80" 
+                             onerror="this.src='https://placehold.co/800x600/3E251A/FAF6F0?text=Proses+Roasting+Kopi'"
+                             alt="Proses Roasting Kopi Mahakam" 
+                             class="rounded-3xl shadow-xl w-full h-[400px] object-cover">
+                        <div class="absolute -bottom-6 -right-4 sm:right-6 bg-coffee-900 text-white p-5 rounded-2xl shadow-xl max-w-xs border border-coffee-700">
+                            <p class="font-serif italic text-caramel-400 text-lg">"Dari hulu sungai hingga ke cangkir Anda."</p>
+                            <p class="text-xs text-coffee-100 mt-1">— Tim Roaster Kopi Mahakam</p>
+                        </div>
+                    </div>
+                    <div class="space-y-5">
+                        <span class="text-xs font-bold uppercase tracking-widest text-caramel-600">Tentang Kopi Mahakam Roastery</span>
+                        <h2 class="text-3xl sm:text-4xl font-bold text-coffee-900 leading-tight">Menghubungkan Petani Lokal dengan Penikmat Kopi Modern</h2>
+                        <p class="text-coffee-700 leading-relaxed">
+                            Berawal dari kecintaan terhadap kekayaan hasil bumi Kalimantan Timur, <strong>Kopi Mahakam Roastery</strong> hadir sebagai UMKM sangrai kopi (roastery) sekaligus ruang singgah yang hangat di jantung Kota Samarinda.
+                        </p>
+                        <p class="text-coffee-700 leading-relaxed">
+                            Kami tidak hanya menyajikan minuman kopi siap saji bagi mahasiswa dan pekerja yang melakukan <em>Work From Cafe</em>, tetapi juga menyuplai biji kopi kemasan (<em>roasted beans</em>) berkualitas untuk kebutuhan seduh rumahan maupun mitra kedai kopi eceran.
+                        </p>
+                        <div class="pt-2 flex flex-wrap gap-3">
+                            <button onclick="navigateTo('profil')" class="bg-coffee-900 hover:bg-coffee-800 text-white font-semibold px-6 py-3 rounded-xl transition-colors inline-flex items-center gap-2">
+                                <span>Baca Kisah & Profil Lengkap</span>
+                                <i class="fa-solid fa-arrow-right text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Produk Terlaris (Best Sellers) -->
+            <div class="bg-coffee-100/70 py-20 border-y border-coffee-200/60">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-12 gap-4">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-caramel-600">Favorit Pelanggan</span>
+                            <h2 class="text-3xl sm:text-4xl font-bold text-coffee-900 mt-1">Produk & Menu Terlaris</h2>
+                        </div>
+                        <button onclick="navigateTo('katalog', 'semua')" class="text-coffee-900 hover:text-caramel-600 font-semibold text-sm flex items-center gap-2">
+                            <span>Lihat Semua Katalog</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <div id="home-bestsellers" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <!-- Rendered via JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Testimoni Pelanggan -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="text-xs font-bold uppercase tracking-widest text-caramel-600">Kata Mereka</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-coffee-900 mt-1">Testimoni Penikmat Kopi</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-coffee-100">
+                        <div class="flex text-caramel-500 text-sm mb-3">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-sm text-coffee-700 italic mb-4">"Liberika Kaltim dari Kopi Mahakam punya aroma nangka dan cokelat yang khas banget. Selalu stok kemasan 250g buat seduh V60 di kos sebelum kuliah."</p>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-coffee-800 text-white flex items-center justify-center font-bold text-sm">AR</div>
+                            <div>
+                                <p class="text-sm font-bold text-coffee-900">Andi Rahman</p>
+                                <p class="text-xs text-coffee-600">Mahasiswa Teknik Sipil</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-coffee-100">
+                        <div class="flex text-caramel-500 text-sm mb-3">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-sm text-coffee-700 italic mb-4">"Tempat WFC paling kondusif di Samarinda! Wi-Fi kencang, Es Kopi Susu Mahakam-nya creamy tapi rasa kopinya tetap nendang. Pisang gapitnya juga juara."</p>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-caramel-600 text-white flex items-center justify-center font-bold text-sm">SN</div>
+                            <div>
+                                <p class="text-sm font-bold text-coffee-900">Siti Nurhaliza</p>
+                                <p class="text-xs text-coffee-600">UI/UX Designer & Freelancer</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-coffee-100">
+                        <div class="flex text-caramel-500 text-sm mb-3">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-sm text-coffee-700 italic mb-4">"Kedai kecil kami sudah 6 bulan ambil suplai Arabika Mahakam House Blend di sini. Konsistensi roast level-nya terjaga dan pemesanan via WA sangat praktis."</p>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-coffee-700 text-white flex items-center justify-center font-bold text-sm">BP</div>
+                            <div>
+                                <p class="text-sm font-bold text-coffee-900">Budi Prasetyo</p>
+                                <p class="text-xs text-coffee-600">Owner Kedai Kopi Sudut</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cuplikan Artikel Terbaru -->
+            <div class="bg-white py-20 border-t border-coffee-100">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-12 gap-4">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-caramel-600">Jurnal & Edukasi</span>
+                            <h2 class="text-3xl sm:text-4xl font-bold text-coffee-900 mt-1">Artikel Terbaru Seputar Kopi</h2>
+                        </div>
+                        <button onclick="navigateTo('blog')" class="text-coffee-900 hover:text-caramel-600 font-semibold text-sm flex items-center gap-2">
+                            <span>Buka Halaman Blog Lengkap</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                    <div id="home-latest-posts" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <!-- Rendered via JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             HALAMAN 2: PROFIL USAHA (TENTANG KAMI)
+        ====================================================================== -->
+        <section id="page-profil" class="page-section hidden fade-in">
+            <!-- Header Banner -->
+            <div class="bg-coffee-900 text-white py-16">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center max-w-3xl">
+                    <span class="text-xs font-bold uppercase tracking-widest text-caramel-400">Profil Usaha & Roastery</span>
+                    <h1 class="text-3xl sm:text-5xl font-bold mt-2 mb-4">Mengenal Kopi Mahakam Roastery</h1>
+                    <p class="text-coffee-100/90 text-sm sm:text-base">Dedikasi dalam menyangrai biji kopi lokal Kalimantan Timur dan membangun ruang kolaborasi kreatif bagi masyarakat Samarinda.</p>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-20">
+                <!-- Sejarah & Visi Misi -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                    <div class="lg:col-span-7 space-y-6">
+                        <h2 class="text-3xl font-bold text-coffee-900">Sejarah & Latar Belakang Usaha</h2>
+                        <p class="text-coffee-700 leading-relaxed">
+                            <strong>Kopi Mahakam Roastery</strong> didirikan di Samarinda, Kalimantan Timur, dengan semangat untuk mengangkat derajat biji kopi lokal—khususnya varietas <em>Liberika</em> dan <em>Robusta</em> khas tanah Borneo—agar mampu bersaing di pasar kopi spesialti modern.
+                        </p>
+                        <p class="text-coffee-700 leading-relaxed">
+                            Melihat tingginya kebutuhan mahasiswa dan pekerja kreatif akan ruang singgah yang produktif sekaligus suplai biji kopi segar yang terjangkau, kami menggabungkan konsep <strong>Micro-Roastery</strong> (tempat sangrai kopi terbuka) dengan <strong>Work-From-Cafe Space</strong> yang ergonomis dan nyaman.
+                        </p>
+
+                        <!-- Nilai Utama -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
+                            <div class="bg-white p-4 rounded-xl border border-coffee-100 shadow-sm">
+                                <p class="font-serif font-bold text-lg text-caramel-600 mb-1">01. Transparansi</p>
+                                <p class="text-xs text-coffee-700">Mencantumkan tanggal sangrai (roast date), asal kebun, dan profil rasa secara jujur.</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-xl border border-coffee-100 shadow-sm">
+                                <p class="font-serif font-bold text-lg text-caramel-600 mb-1">02. Pemberdayaan</p>
+                                <p class="text-xs text-coffee-700">Bermitra langsung dengan petani kopi lokal Kalimantan Timur untuk harga yang adil.</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-xl border border-coffee-100 shadow-sm">
+                                <p class="font-serif font-bold text-lg text-caramel-600 mb-1">03. Edukasi</p>
+                                <p class="text-xs text-coffee-700">Berbagi pengetahuan teknik seduh manual bagi pemula maupun pelaku UMKM kedai kopi.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Visi & Misi Card -->
+                    <div class="lg:col-span-5 bg-coffee-900 text-white p-8 rounded-3xl shadow-xl space-y-6">
+                        <div>
+                            <div class="inline-flex items-center gap-2 text-caramel-400 font-bold text-sm uppercase tracking-wider mb-2">
+                                <i class="fa-solid fa-eye"></i>
+                                <span>Visi Kami</span>
+                            </div>
+                            <p class="text-coffee-100 text-sm leading-relaxed">
+                                Menjadi pusat sangrai kopi (roastery) kebanggaan Kalimantan Timur yang dikenal karena kualitas biji kopi lokal unggul serta menjadi ruang tumbuh komunitas yang inklusif.
+                            </p>
+                        </div>
+                        <hr class="border-coffee-800">
+                        <div>
+                            <div class="inline-flex items-center gap-2 text-caramel-400 font-bold text-sm uppercase tracking-wider mb-3">
+                                <i class="fa-solid fa-bullseye"></i>
+                                <span>Misi Kami</span>
+                            </div>
+                            <ul class="space-y-3 text-sm text-coffee-100">
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-check-circle text-caramel-500 mt-1"></i>
+                                    <span>Menghasilkan biji kopi sangrai segar dengan standar kontrol kualitas yang konsisten.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-check-circle text-caramel-500 mt-1"></i>
+                                    <span>Menyediakan menu minuman dan kudapan khas lokal dengan harga bersahabat bagi mahasiswa.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-check-circle text-caramel-500 mt-1"></i>
+                                    <span>Mendukung pertumbuhan UMKM kedai kopi eceran melalui pasokan biji kopi terpercaya.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PROFIL PEMILIK & PENGEMBANG WEBSITE (IDENTITAS LENGKAP SESUAI BLUEPRINT) -->
+                <div class="bg-white rounded-3xl p-8 sm:p-10 shadow-lg border border-coffee-100">
+                    <div class="flex flex-col md:flex-row items-center gap-8">
+                        <div class="w-32 h-32 sm:w-40 sm:h-40 rounded-2xl bg-gradient-to-br from-coffee-900 via-coffee-800 to-caramel-600 flex flex-col items-center justify-center text-white shadow-xl flex-shrink-0 border-4 border-coffee-100">
+                            <i class="fa-solid fa-user-tie text-4xl sm:text-5xl text-caramel-400 mb-2"></i>
+                            <span class="text-[10px] uppercase tracking-widest font-semibold text-coffee-100">Founder & Dev</span>
+                        </div>
+                        <div class="flex-grow text-center md:text-left space-y-3">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-coffee-100 text-coffee-900 text-xs font-bold">
+                                <i class="fa-solid fa-id-card text-caramel-600"></i>
+                                <span>Profil Founder & Arsitek Blueprint Website (T1)</span>
+                            </div>
+                            <h3 class="text-2xl sm:text-3xl font-bold text-coffee-900">MUHAMMAD ZULHISYAM</h3>
+                            <div class="flex flex-wrap justify-center md:justify-start gap-3 text-sm">
+                                <span class="px-3 py-1.5 rounded-lg bg-coffee-50 border border-coffee-200 font-semibold text-coffee-800">
+                                    <i class="fa-solid fa-hashtag text-caramel-600 mr-1"></i> NIM: 2511102443162
+                                </span>
+                                <span class="px-3 py-1.5 rounded-lg bg-coffee-50 border border-coffee-200 font-semibold text-coffee-800">
+                                    <i class="fa-solid fa-graduation-cap text-caramel-600 mr-1"></i> Prodi: TEKNIK SIPIL / Kelas R2
+                                </span>
+                            </div>
+                            <p class="text-sm text-coffee-700 leading-relaxed max-w-3xl">
+                                Sebagai mahasiswa Teknik Sipil (Kelas R2) dengan ketertarikan pada perancangan ruang komersial dan pengembangan digital UMKM, <strong>Muhammad Zulhisyam</strong> merancang konsep tata ruang kedai yang ergonomis sekaligus membangun platform digital <em>Kopi Mahakam Roastery</em> untuk memudahkan akses pemesanan biji kopi lokal dan reservasi ruang belajar/kerja bagi mahasiswa di Samarinda.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Galeri Foto Interaktif (Lightbox) -->
+                <div>
+                    <div class="text-center max-w-2xl mx-auto mb-10">
+                        <span class="text-xs font-bold uppercase tracking-widest text-caramel-600">Suasana & Fasilitas</span>
+                        <h2 class="text-3xl font-bold text-coffee-900 mt-1">Galeri Foto Roastery & Kedai</h2>
+                        <p class="text-sm text-coffee-600 mt-2">Klik pada foto untuk memperbesar tampilan fasilitas sangrai dan ruang WFC kami.</p>
+                    </div>
+                    <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Rendered via JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             HALAMAN 3: KATALOG & MENU
+        ====================================================================== -->
+        <section id="page-katalog" class="page-section hidden fade-in">
+            <!-- Header Banner -->
+            <div class="bg-coffee-900 text-white py-16">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center max-w-3xl">
+                    <span class="text-xs font-bold uppercase tracking-widest text-caramel-400">Roasted Beans & Dine-In Menu</span>
+                    <h1 class="text-3xl sm:text-5xl font-bold mt-2 mb-4">Katalog Biji Kopi & Menu Kedai</h1>
+                    <p class="text-coffee-100/90 text-sm sm:text-base">Pilih biji kopi kemasan segar untuk seduhan di rumah atau nikmati beragam menu minuman dan hidangan hangat langsung di kedai.</p>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+                <!-- Filter Tabs & Search -->
+                <div class="flex flex-col md:flex-row justify-between items-center gap-4 mb-10 bg-white p-4 rounded-2xl shadow-sm border border-coffee-100">
+                    <div class="flex flex-wrap gap-2 w-full md:w-auto">
+                        <button onclick="filterCatalog('semua')" data-cat-btn="semua" class="cat-filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-coffee-900 text-white transition-all">
+                            Semua Produk
+                        </button>
+                        <button onclick="filterCatalog('beans')" data-cat-btn="beans" class="cat-filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-coffee-50 text-coffee-800 hover:bg-coffee-100 transition-all">
+                            <i class="fa-solid fa-seedling mr-1.5 text-caramel-600"></i>Biji Kopi Kemasan (Beans)
+                        </button>
+                        <button onclick="filterCatalog('menu')" data-cat-btn="menu" class="cat-filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-coffee-50 text-coffee-800 hover:bg-coffee-100 transition-all">
+                            <i class="fa-solid fa-mug-saucer mr-1.5 text-caramel-600"></i>Menu Kedai (Food & Beverage)
+                        </button>
+                    </div>
+                    <div class="relative w-full md:w-72">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-coffee-500 text-sm"></i>
+                        <input type="text" id="catalog-search" onkeyup="renderCatalog()" placeholder="Cari kopi atau menu..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-coffee-200 text-sm focus:outline-none focus:border-caramel-500 bg-coffee-50/50">
+                    </div>
+                </div>
+
+                <!-- Grid Produk -->
+                <div id="catalog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Rendered via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             HALAMAN 4: EDUKASI & ARTIKEL (BLOG LENGKAP DENGAN POST, CATEGORY, TAG, PROFIL)
+        ====================================================================== -->
+        <section id="page-blog" class="page-section hidden fade-in">
+            <!-- Header Banner -->
+            <div class="bg-coffee-900 text-white py-16">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center max-w-3xl">
+                    <span class="text-xs font-bold uppercase tracking-widest text-caramel-400">Jurnal Kopi & Edukasi</span>
+                    <h1 class="text-3xl sm:text-5xl font-bold mt-2 mb-4">Edukasi & Artikel Kopi Mahakam</h1>
+                    <p class="text-coffee-100/90 text-sm sm:text-base">Pelajari teknik penyeduhan manual, mengenal ragam varietas biji kopi Nusantara & Kalimantan, serta informasi terbaru seputar kegiatan kedai.</p>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+                <!-- Active Filter Status Bar -->
+                <div id="blog-filter-status" class="hidden mb-6 bg-caramel-500/15 border border-caramel-500/30 px-5 py-3 rounded-xl flex flex-wrap justify-between items-center gap-3">
+                    <div class="text-sm text-coffee-900 flex items-center gap-2">
+                        <i class="fa-solid fa-filter text-caramel-600"></i>
+                        <span id="blog-filter-label">Menampilkan semua artikel</span>
+                    </div>
+                    <button onclick="resetBlogFilters()" class="text-xs font-bold text-caramel-600 hover:text-coffee-900 underline">
+                        Reset Filter
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                    <!-- KOLOM KIRI: DAFTAR POST ARTIKEL (8 Kolom) -->
+                    <div class="lg:col-span-8 space-y-8">
+                        <div id="blog-posts-list" class="space-y-8">
+                            <!-- Rendered via JS -->
+                        </div>
+                    </div>
+
+                    <!-- KOLOM KANAN: SIDEBAR (PROFIL PENULIS, SEARCH, CATEGORY, TAGS) (4 Kolom) -->
+                    <aside class="lg:col-span-4 space-y-8">
+                        
+                        <!-- 1. Widget Profil Penulis / Pengelola Blog -->
+                        <div class="bg-white p-6 rounded-2xl shadow-sm border border-coffee-100">
+                            <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-caramel-600 mb-4">
+                                <i class="fa-solid fa-user-pen"></i>
+                                <span>Profil Penulis & Pengelola</span>
+                            </div>
+                            <div class="flex items-center gap-4 mb-4">
+                                <div class="w-16 h-16 rounded-2xl bg-coffee-900 text-caramel-400 flex items-center justify-center text-2xl font-bold shadow flex-shrink-0">
+                                    MZ
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-coffee-900 text-base">MUHAMMAD ZULHISYAM</h4>
+                                    <p class="text-xs font-semibold text-caramel-600">NIM: 2511102443162</p>
+                                    <p class="text-xs text-coffee-600">Teknik Sipil / Kelas R2</p>
+                                </div>
+                            </div>
+                            <p class="text-xs text-coffee-700 leading-relaxed mb-4">
+                                Mahasiswa Teknik Sipil sekaligus pengelola konten edukasi di Kopi Mahakam Roastery. Gemar mengeksplorasi seduhan V60, kopi lokal Kalimantan Timur, dan tata ruang kedai kopi.
+                            </p>
+                            <button onclick="navigateTo('profil')" class="w-full py-2 px-4 rounded-xl bg-coffee-50 hover:bg-coffee-100 text-coffee-900 text-xs font-semibold transition-colors border border-coffee-200">
+                                Lihat Profil Lengkap
+                            </button>
+                        </div>
+
+                        <!-- 2. Widget Pencarian Artikel -->
+                        <div class="bg-white p-6 rounded-2xl shadow-sm border border-coffee-100">
+                            <h4 class="font-serif font-bold text-lg text-coffee-900 mb-3">Cari Artikel</h4>
+                            <div class="relative">
+                                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-coffee-500 text-sm"></i>
+                                <input type="text" id="blog-search-input" onkeyup="handleBlogSearch()" placeholder="Ketik kata kunci artikel..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-coffee-200 text-sm focus:outline-none focus:border-caramel-500 bg-coffee-50/50">
+                            </div>
+                        </div>
+
+                        <!-- 3. Widget Daftar Kategori (Category) -->
+                        <div class="bg-white p-6 rounded-2xl shadow-sm border border-coffee-100">
+                            <h4 class="font-serif font-bold text-lg text-coffee-900 mb-4 flex items-center justify-between">
+                                <span>Kategori Artikel</span>
+                                <i class="fa-solid fa-folder-open text-caramel-500 text-sm"></i>
+                            </h4>
+                            <ul id="blog-categories-list" class="space-y-2">
+                                <!-- Rendered via JS with dynamic post count -->
+                            </ul>
+                        </div>
+
+                        <!-- 4. Widget Daftar Tag (Tags Cloud) -->
+                        <div class="bg-white p-6 rounded-2xl shadow-sm border border-coffee-100">
+                            <h4 class="font-serif font-bold text-lg text-coffee-900 mb-4 flex items-center justify-between">
+                                <span>Tag Populer</span>
+                                <i class="fa-solid fa-tags text-caramel-500 text-sm"></i>
+                            </h4>
+                            <div id="blog-tags-list" class="flex flex-wrap gap-2">
+                                <!-- Rendered via JS -->
+                            </div>
+                        </div>
+
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             HALAMAN 5: KONTAK & LOKASI
+        ====================================================================== -->
+        <section id="page-kontak" class="page-section hidden fade-in">
+            <!-- Header Banner -->
+            <div class="bg-coffee-900 text-white py-16">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center max-w-3xl">
+                    <span class="text-xs font-bold uppercase tracking-widest text-caramel-400">Hubungi & Kunjungi Kami</span>
+                    <h1 class="text-3xl sm:text-5xl font-bold mt-2 mb-4">Kontak, Lokasi & Reservasi</h1>
+                    <p class="text-coffee-100/90 text-sm sm:text-base">Ingin memesan biji kopi dalam jumlah grosir, reservasi meja untuk WFC/kerja kelompok, atau sekadar bertanya? Hubungi kami di bawah ini.</p>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                    <!-- Info Lokasi & Google Maps (5 Kolom) -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <div class="bg-white p-7 rounded-3xl shadow-sm border border-coffee-100 space-y-5">
+                            <h3 class="text-2xl font-bold text-coffee-900">Informasi Kedai & Roastery</h3>
+                            
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-coffee-100 text-caramel-600 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-coffee-900 text-sm">Alamat Lengkap</p>
+                                    <p class="text-sm text-coffee-700 mt-0.5">Jl. Tepian Mahakam No. 45, Sungai Kunjang, Kota Samarinda, Kalimantan Timur 75126</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-coffee-100 text-caramel-600 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-clock"></i>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-coffee-900 text-sm">Jam Operasional</p>
+                                    <p class="text-sm text-coffee-700 mt-0.5">Senin – Jumat: 08.00 – 23.00 WITA<br>Sabtu – Minggu: 09.00 – 24.00 WITA</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-coffee-100 text-caramel-600 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-coffee-900 text-sm">WhatsApp Bisnis & Pemesanan</p>
+                                    <p class="text-sm text-coffee-700 mt-0.5">+62 812-5489-2026 (Admin Roastery)</p>
+                                </div>
+                            </div>
+
+                            <div class="pt-3 border-t border-coffee-100">
+                                <p class="text-xs font-bold uppercase tracking-wider text-coffee-600 mb-3">Media Sosial Resmi</p>
+                                <div class="flex gap-3">
+                                    <a href="https://instagram.com" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-coffee-50 hover:bg-coffee-900 hover:text-white text-coffee-800 text-xs font-semibold transition-colors flex items-center gap-2 border border-coffee-200">
+                                        <i class="fa-brands fa-instagram"></i> Instagram
+                                    </a>
+                                    <a href="https://tiktok.com" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-coffee-50 hover:bg-coffee-900 hover:text-white text-coffee-800 text-xs font-semibold transition-colors flex items-center gap-2 border border-coffee-200">
+                                        <i class="fa-brands fa-tiktok"></i> TikTok
+                                    </a>
+                                    <a href="https://facebook.com" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-coffee-50 hover:bg-coffee-900 hover:text-white text-coffee-800 text-xs font-semibold transition-colors flex items-center gap-2 border border-coffee-200">
+                                        <i class="fa-brands fa-facebook"></i> Facebook
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Google Maps Embed Interaktif -->
+                        <div class="bg-white p-3 rounded-3xl shadow-sm border border-coffee-100 overflow-hidden">
+                            <iframe 
+                                title="Peta Lokasi Kopi Mahakam Roastery Samarinda"
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d63834.61467783282!2d117.10828075!3d-0.502106!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2df67f9e3a5b4857%3A0xd9d9678dae021c14!2sSamarinda%2C%20Kota%20Samarinda%2C%20Kalimantan%20Timur!5e0!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid" 
+                                class="w-full h-64 rounded-2xl border-0" 
+                                allowfullscreen="" 
+                                loading="lazy" 
+                                referrerpolicy="no-referrer-when-downgrade">
+                            </iframe>
+                        </div>
+                    </div>
+
+                    <!-- Formulir Kontak & Reservasi Online (7 Kolom) -->
+                    <div class="lg:col-span-7">
+                        <div class="bg-white p-8 sm:p-10 rounded-3xl shadow-lg border border-coffee-100">
+                            <span class="text-xs font-bold uppercase tracking-widest text-caramel-600">Formulir Interaktif</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-coffee-900 mt-1 mb-2">Kirim Pesan atau Reservasi Meja</h2>
+                            <p class="text-sm text-coffee-600 mb-6">Isi formulir di bawah ini untuk memesan tempat WFC, menanyakan stok biji kopi, atau mengirim pesan langsung ke WhatsApp admin.</p>
+
+                            <form id="contact-reservation-form" onsubmit="handleContactSubmit(event)" class="space-y-5">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                    <div>
+                                        <label class="block text-xs font-bold text-coffee-900 uppercase mb-1.5">Nama Lengkap *</label>
+                                        <input type="text" id="form-name" required placeholder="Contoh: Muhammad Zulhisyam" class="w-full px-4 py-3 rounded-xl border border-coffee-200 text-sm focus:outline-none focus:border-caramel-500 bg-coffee-50/40">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-coffee-900 uppercase mb-1.5">Nomor WhatsApp *</label>
+                                        <input type="tel" id="form-wa" required placeholder="Contoh: 081234567890" class="w-full px-4 py-3 rounded-xl border border-coffee-200 text-sm focus:outline-none focus:border-caramel-500 bg-coffee-50/40">
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                    <div>
+                                        <label class="block text-xs font-bold text-coffee-900 uppercase mb-1.5">Jenis Keperluan *</label>
+                                        <select id="form-purpose" class="w-full px-4 py-3 rounded-xl border border-coffee-200 text-sm focus:outline-none focus:border-caramel-500 bg-coffee-50/40">
+                                            <option value="Reservasi Meja WFC / Belajar">Reservasi Meja WFC / Belajar</option>
+                                            <option value="Pemesanan Biji Kopi (Eceran / Grosir)">Pemesanan Biji Kopi (Eceran / Grosir)</option>
+                                            <option value="Kemitraan Kedai Kopi">Kemitraan Supply Kedai Kopi</option>
+                                            <option value="Pertanyaan Umum">Pertanyaan Umum</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-coffee-900 uppercase mb-1.5">Tanggal & Jumlah Orang (Opsional)</label>
+                                        <input type="text" id="form-schedule" placeholder="Contoh: Besok 15.00 WITA, 4 Orang" class="w-full px-4 py-3 rounded-xl border border-coffee-200 text-sm focus:outline-none focus:border-caramel-500 bg-coffee-50/40">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-bold text-coffee-900 uppercase mb-1.5">Pesan / Detail Pesanan *</label>
+                                    <textarea id="form-message" rows="4" required placeholder="Tuliskan detail reservasi meja (misal: area dekat stopkontak) atau varian biji kopi yang diinginkan..." class="w-full px-4 py-3 rounded-xl border border-coffee-200 text-sm focus:outline-none focus:border-caramel-500 bg-coffee-50/40"></textarea>
+                                </div>
+
+                                <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                                    <button type="submit" class="flex-1 bg-coffee-900 hover:bg-coffee-800 text-white font-semibold py-3.5 px-6 rounded-xl shadow transition-all flex items-center justify-center gap-2">
+                                        <i class="fa-solid fa-paper-plane"></i>
+                                        <span>Kirim Formulir</span>
+                                    </button>
+                                    <button type="button" onclick="sendContactToWA()" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3.5 px-6 rounded-xl shadow transition-all flex items-center justify-center gap-2">
+                                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                                        <span>Kirim Langsung via WA</span>
+                                    </button>
+                                </div>
+                            </form>
+
+                            <!-- Confirmation Box -->
+                            <div id="form-confirmation" class="hidden mt-6 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm">
+                                <div class="flex items-start gap-3">
+                                    <i class="fa-solid fa-circle-check text-emerald-600 text-lg mt-0.5"></i>
+                                    <div>
+                                        <p class="font-bold">Terima kasih! Pesan / Reservasi Anda telah tercatat.</p>
+                                        <p id="form-confirmation-detail" class="text-xs text-emerald-800 mt-1"></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =====================================================================
+         FOOTER LENGKAP (DENGAN MINI MAPS, NAVIGASI, KATEGORI & IDENTITAS)
+    ====================================================================== -->
+    <footer class="bg-coffee-950 text-coffee-100 border-t border-coffee-800 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+                <!-- Col 1: Brand -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-caramel-500 flex items-center justify-center text-white">
+                            <i class="fa-solid fa-mug-hot text-lg"></i>
+                        </div>
+                        <div>
+                            <span class="font-serif text-xl font-bold text-white block leading-none">Kopi Mahakam</span>
+                            <span class="text-[10px] uppercase tracking-widest text-caramel-400">Roastery Samarinda</span>
+                        </div>
+                    </div>
+                    <p class="text-xs text-coffee-100/80 leading-relaxed">
+                        UMKM sangrai kopi lokal khas Kalimantan Timur & kedai kopi nyaman untuk mahasiswa dan pekerja kreatif di Samarinda.
+                    </p>
+                    <div class="flex gap-3 pt-1">
+                        <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram" class="w-9 h-9 rounded-lg bg-coffee-900 hover:bg-caramel-500 text-white flex items-center justify-center transition-colors">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="https://tiktok.com" target="_blank" rel="noopener" aria-label="TikTok" class="w-9 h-9 rounded-lg bg-coffee-900 hover:bg-caramel-500 text-white flex items-center justify-center transition-colors">
+                            <i class="fa-brands fa-tiktok"></i>
+                        </a>
+                        <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook" class="w-9 h-9 rounded-lg bg-coffee-900 hover:bg-caramel-500 text-white flex items-center justify-center transition-colors">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Col 2: Sitemap -->
+                <div>
+                    <h4 class="font-serif font-bold text-white text-base mb-4">Navigasi Website</h4>
+                    <ul class="space-y-2.5 text-xs text-coffee-100/80">
+                        <li><button onclick="navigateTo('home')" class="hover:text-caramel-400 transition-colors">Beranda (Home)</button></li>
+                        <li><button onclick="navigateTo('profil')" class="hover:text-caramel-400 transition-colors">Profil Usaha & Galeri</button></li>
+                        <li><button onclick="navigateTo('katalog', 'beans')" class="hover:text-caramel-400 transition-colors">Katalog Biji Kopi Kemasan</button></li>
+                        <li><button onclick="navigateTo('katalog', 'menu')" class="hover:text-caramel-400 transition-colors">Menu Kedai Dine-In</button></li>
+                        <li><button onclick="navigateTo('blog')" class="hover:text-caramel-400 transition-colors">Edukasi & Artikel (Blog)</button></li>
+                        <li><button onclick="navigateTo('kontak')" class="hover:text-caramel-400 transition-colors">Kontak & Reservasi WFC</button></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Kategori Blog -->
+                <div>
+                    <h4 class="font-serif font-bold text-white text-base mb-4">Kategori Edukasi Kopi</h4>
+                    <ul class="space-y-2.5 text-xs text-coffee-100/80">
+                        <li><button onclick="goToBlogCategory('Varietas Kopi')" class="hover:text-caramel-400 transition-colors">• Varietas Kopi (Liberika & Arabika)</button></li>
+                        <li><button onclick="goToBlogCategory('Tips Penyeduhan')" class="hover:text-caramel-400 transition-colors">• Tips Penyeduhan Manual Brew</button></li>
+                        <li><button onclick="goToBlogCategory('Berita Kedai')" class="hover:text-caramel-400 transition-colors">• Berita Kedai & Promo Mahasiswa</button></li>
+                    </ul>
+                    <div class="mt-5 p-3 rounded-xl bg-coffee-900/80 border border-coffee-800 text-[11px]">
+                        <p class="text-caramel-400 font-semibold">Jam Buka Kedai:</p>
+                        <p class="text-coffee-100/80 mt-0.5">Setiap Hari: 08.00 – 23.00 WITA</p>
+                    </div>
+                </div>
+
+                <!-- Col 4: Mini Google Maps -->
+                <div>
+                    <h4 class="font-serif font-bold text-white text-base mb-4">Lokasi Samarinda</h4>
+                    <div class="rounded-xl overflow-hidden border border-coffee-800">
+                        <iframe 
+                            title="Mini Map Kopi Mahakam"
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d63834.61467783282!2d117.10828075!3d-0.502106!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2df67f9e3a5b4857%3A0xd9d9678dae021c14!2sSamarinda%2C%20Kota%20Samarinda%2C%20Kalimantan%20Timur!5e0!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid" 
+                            class="w-full h-32 border-0" 
+                            loading="lazy">
+                        </iframe>
+                    </div>
+                    <p class="text-[11px] text-coffee-100/75 mt-2">Jl. Tepian Mahakam No. 45, Samarinda, Kaltim</p>
+                </div>
+            </div>
+
+            <!-- Copyright & Academic Credits -->
+            <div class="mt-12 pt-6 border-t border-coffee-800/80 flex flex-col md:flex-row justify-between items-center gap-3 text-xs text-coffee-100/75 text-center md:text-left">
+                <p>&copy; 2026 Kopi Mahakam Roastery. Seluruh Hak Cipta Dilindungi.</p>
+                <p class="text-caramel-400 font-medium">
+                    Dibuat oleh <strong>MUHAMMAD ZULHISYAM</strong> | NIM: <strong>2511102443162</strong> | Program Studi <strong>Teknik Sipil (R2)</strong>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         FLOATING WHATSAPP WIDGET
+    ====================================================================== -->
+    <a href="https://wa.me/6281254892026?text=Halo%20Admin%20Kopi%20Mahakam%20Roastery,%20saya%20ingin%20bertanya%20seputar%20produk%20biji%20kopi%20/%20reservasi%20tempat." 
+       target="_blank" 
+       rel="noopener"
+       class="fixed bottom-6 right-6 z-40 bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-3.5 rounded-full shadow-2xl flex items-center gap-2.5 transition-transform hover:scale-105 group">
+        <i class="fa-brands fa-whatsapp text-2xl"></i>
+        <span class="text-sm font-semibold hidden sm:inline">Chat & Pesan WA</span>
+    </a>
+
+    <!-- =====================================================================
+         MODALS (ARTIKEL FULL READER, KERANJANG PESANAN WA, LIGHTBOX GALERI)
+    ====================================================================== -->
+
+    <!-- Modal 1: Reader Artikel Penuh -->
+    <div id="article-modal" class="fixed inset-0 z-50 hidden bg-coffee-950/80 backdrop-blur-sm overflow-y-auto p-4 sm:p-6">
+        <div class="max-w-3xl mx-auto bg-white rounded-3xl shadow-2xl overflow-hidden my-8 border border-coffee-100">
+            <div class="relative h-64 sm:h-80">
+                <img id="modal-article-img" src="" alt="Artikel" class="w-full h-full object-cover">
+                <button onclick="closeArticleModal()" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-coffee-950/80 text-white hover:bg-caramel-500 flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+                <div class="absolute bottom-4 left-6">
+                    <span id="modal-article-category" class="px-3 py-1 rounded-full bg-caramel-500 text-white text-xs font-bold shadow"></span>
+                </div>
+            </div>
+            <div class="p-6 sm:p-10 space-y-5">
+                <div class="flex flex-wrap items-center gap-4 text-xs text-coffee-600">
+                    <span><i class="fa-regular fa-calendar mr-1 text-caramel-600"></i> <span id="modal-article-date"></span></span>
+                    <span><i class="fa-regular fa-user mr-1 text-caramel-600"></i> Penulis: <strong>Muhammad Zulhisyam (2511102443162)</strong></span>
+                    <span><i class="fa-regular fa-clock mr-1 text-caramel-600"></i> <span id="modal-article-readtime"></span></span>
+                </div>
+                <h2 id="modal-article-title" class="text-2xl sm:text-3xl font-bold text-coffee-900 leading-snug"></h2>
+                <div id="modal-article-content" class="text-coffee-800 text-sm sm:text-base leading-relaxed space-y-4"></div>
+                
+                <!-- Tags in Modal -->
+                <div class="pt-4 border-t border-coffee-100 flex flex-wrap items-center gap-2">
+                    <span class="text-xs font-bold text-coffee-700 mr-1">Tags:</span>
+                    <div id="modal-article-tags" class="flex flex-wrap gap-2"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 2: Keranjang Pesanan WhatsApp -->
+    <div id="cart-modal" class="fixed inset-0 z-50 hidden bg-coffee-950/75 backdrop-blur-sm flex justify-end">
+        <div class="w-full max-w-md bg-white h-full shadow-2xl flex flex-col justify-between">
+            <div class="p-6 bg-coffee-900 text-white flex justify-between items-center">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-bag-shopping text-caramel-400 text-xl"></i>
+                    <h3 class="font-serif text-xl font-bold">Daftar Pesanan WA</h3>
+                </div>
+                <button onclick="toggleCartModal()" class="w-8 h-8 rounded-lg bg-coffee-800 hover:bg-coffee-700 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div id="cart-items-container" class="flex-grow overflow-y-auto p-6 space-y-4">
+                <!-- Rendered via JS -->
+            </div>
+
+            <div class="p-6 bg-coffee-50 border-t border-coffee-200 space-y-4">
+                <div class="flex justify-between items-center text-base font-bold text-coffee-900">
+                    <span>Estimasi Total:</span>
+                    <span id="cart-total-price" class="text-caramel-600 text-lg">Rp 0</span>
+                </div>
+                <button onclick="checkoutViaWhatsApp()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 px-6 rounded-xl shadow-lg flex items-center justify-center gap-2 transition-colors">
+                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                    <span>Kirim Pesanan ke WhatsApp</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 3: Lightbox Galeri -->
+    <div id="lightbox-modal" onclick="closeLightbox()" class="fixed inset-0 z-50 hidden bg-coffee-950/90 backdrop-blur-sm flex items-center justify-center p-4">
+        <div onclick="event.stopPropagation()" class="max-w-4xl w-full bg-coffee-900 rounded-3xl overflow-hidden shadow-2xl border border-coffee-700">
+            <div class="relative">
+                <img id="lightbox-img" src="" alt="Preview Galeri" class="w-full max-h-[75vh] object-cover">
+                <button onclick="closeLightbox()" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-coffee-950/80 text-white hover:bg-caramel-500 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="p-5 text-white flex justify-between items-center">
+                <div>
+                    <h4 id="lightbox-title" class="font-serif text-lg font-bold text-caramel-400"></h4>
+                    <p id="lightbox-desc" class="text-xs text-coffee-100 mt-0.5"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast-notification" class="fixed bottom-24 right-6 z-50 hidden bg-coffee-900 text-white px-5 py-3 rounded-xl shadow-xl border border-caramel-500/40 text-sm flex items-center gap-2.5">
+        <i class="fa-solid fa-circle-check text-caramel-400"></i>
+        <span id="toast-message">Berhasil ditambahkan ke daftar pesanan!</span>
+    </div>
+
+    <!-- =====================================================================
+         JAVASCRIPT DATA & INTERACTIVE LOGIC
+    ====================================================================== -->
+    <script>
+        // 1. DATA KATALOG PRODUK & MENU KEDAI
+        const catalogData = [
+            {
+                id: 'bean-1',
+                type: 'beans',
+                typeLabel: 'Biji Kopi Kemasan',
+                name: 'Liberika Kalimantan Timur (Single Origin)',
+                price: 85000,
+                unit: '250g / 500g / 1kg',
+                origin: 'Kutai Kartanegara, Kaltim',
+                process: 'Natural Anaerobic',
+                notes: 'Jackfruit, Dark Chocolate, Brown Sugar',
+                bestseller: true,
+                image: 'https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&w=800&q=80',
+                desc: 'Varietas langka kebanggaan dataran rendah Kalimantan Timur dengan aroma buah nangka matang yang eksotis dan body tebal.'
+            },
+            {
+                id: 'bean-2',
+                type: 'beans',
+                typeLabel: 'Biji Kopi Kemasan',
+                name: 'Arabika Mahakam House Blend',
+                price: 95000,
+                unit: '250g (Whole / Ground)',
+                origin: 'Toraja & Gayo Blend',
+                process: 'Full Washed & Semi-Washed',
+                notes: 'Caramel, Roasted Almond, Citrus Hint',
+                bestseller: true,
+                image: 'https://images.unsplash.com/photo-1611854779393-1b2da9d400fe?auto=format&fit=crop&w=800&q=80',
+                desc: 'Racikan khusus roaster kami untuk espresso maupun es kopi susu kekinian. Seimbang, manis, dan rendah keasaman.'
+            },
+            {
+                id: 'bean-3',
+                type: 'beans',
+                typeLabel: 'Biji Kopi Kemasan',
+                name: 'Robusta Fine Kutai Barat',
+                price: 65000,
+                unit: '250g (Medium-Dark Roast)',
+                origin: 'Sendawar, Kutai Barat',
+                process: 'Honey Process',
+                notes: 'Cocoa Nib, Toasted Hazelnut, Bold',
+                bestseller: false,
+                image: 'https://images.unsplash.com/photo-1587734195503-904fca47e0e9?auto=format&fit=crop&w=800&q=80',
+                desc: 'Petik merah pilihan petani lokal Kutai Barat. Menghasilkan krema tebal dan rasa cokelat hitam yang pekat tanpa rasa pahit gosong.'
+            },
+            {
+                id: 'menu-1',
+                type: 'menu',
+                typeLabel: 'Menu Kedai',
+                name: 'Es Kopi Susu Tepian Mahakam',
+                price: 22000,
+                unit: 'Cup 16oz (Dine-in / Takeaway)',
+                origin: 'Signature Espresso + Gula Aren Asli',
+                process: 'Fresh Espresso Extraction',
+                notes: 'Creamy, Palm Sugar, Bold Coffee',
+                bestseller: true,
+                image: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=800&q=80',
+                desc: 'Menu terlaris di kedai! Perpaduan double shot Arabika Mahakam House Blend, susu segar, dan sirup gula aren organik Samarinda.'
+            },
+            {
+                id: 'menu-2',
+                type: 'menu',
+                typeLabel: 'Menu Kedai',
+                name: 'Manual Brew V60 Single Origin',
+                price: 25000,
+                unit: 'Hot / Japanese Iced (220ml)',
+                origin: 'Pilihan Beans Mingguan',
+                process: 'Pour Over V60',
+                notes: 'Floral, Fruity, Clean Aftertaste',
+                bestseller: false,
+                image: 'https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=800&q=80',
+                desc: 'Diseduh langsung di meja bar menggunakan metode V60 untuk menonjolkan karakter asli biji kopi lokal maupun nusantara.'
+            },
+            {
+                id: 'menu-3',
+                type: 'menu',
+                typeLabel: 'Menu Kedai',
+                name: 'Pisang Gapit Kuah Gula Merah Keju',
+                price: 18000,
+                unit: '1 Porsi (Hangat)',
+                origin: 'Kuliner Khas Kalimantan Timur',
+                process: 'Dipanggang Tradisional',
+                notes: 'Smoky Banana, Sweet Coconut Sauce',
+                bestseller: true,
+                image: 'https://images.unsplash.com/photo-1528207776546-365bb710ee93?auto=format&fit=crop&w=800&q=80',
+                desc: 'Kudapan wajib khas Samarinda. Pisang kepok matang yang dijepit dan dibakar, disiram saus santan gula merah harum pandan.'
+            }
+        ];
+
+        // 2. DATA GALERI PROFIL USAHA
+        const galleryData = [
+            {
+                title: 'Mesin Sangrai (Coffee Roaster) Kapasitas 5 Kg',
+                desc: 'Proses pemanggangan biji kopi lokal dikontrol secara digital untuk konsistensi profil rasa.',
+                img: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=900&q=80'
+            },
+            {
+                title: 'Area Ruang WFC & Diskusi Mahasiswa',
+                desc: 'Dilengkapi meja kayu ergonomis, colokan listrik di setiap kursi, dan Wi-Fi cepat.',
+                img: 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=900&q=80'
+            },
+            {
+                title: 'Slow Bar Manual Brew & Espresso Station',
+                desc: 'Tempat barista meracik V60 dan berinteraksi langsung dengan pelanggan seputar kopi.',
+                img: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80'
+            },
+            {
+                title: 'Sortasi Biji Kopi Mentah (Green Beans)',
+                desc: 'Pemeriksaan kadar air dan pemilahan biji cacat sebelum masuk ke tahap sangrai.',
+                img: 'https://images.unsplash.com/photo-1610632380989-680fe40816c6?auto=format&fit=crop&w=900&q=80'
+            },
+            {
+                title: 'Kemasan Valve Satu Arah (One-Way Degassing)',
+                desc: 'Menjaga kesegaran gas CO2 kopi pasca sangrai agar aroma tetap terkunci hingga dibuka.',
+                img: 'https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&w=900&q=80'
+            },
+            {
+                title: 'Sudut Santai Sore Hari Tepian Mahakam',
+                desc: 'Suasana hangat dengan pencahayaan amber yang menenangkan setelah aktivitas kuliah atau kerja.',
+                img: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=80'
+            }
+        ];
+
+        // 3. DATA ARTIKEL BLOG (DENGAN CATEGORY & TAGS LENGKAP)
+        const blogPostsData = [
+            {
+                id: 'post-1',
+                title: 'Mengenal Karakter Unik Kopi Liberika Kalimantan Timur',
+                category: 'Varietas Kopi',
+                tags: ['LiberikaKaltim', 'Roasting', 'BijiKopiLokal'],
+                date: '10 Desember 2026',
+                readTime: '4 Menit Baca',
+                image: 'https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&w=1000&q=80',
+                excerpt: 'Selain Arabika dan Robusta, tanah gambut dan dataran rendah Kalimantan Timur menyimpan harta karun kopi bernama Liberika dengan aroma buah nangka yang khas.',
+                content: `
+                    <p>Selama ini, pembicaraan mengenai kopi spesialti di Indonesia sering kali didominasi oleh varietas Arabika dari dataran tinggi Sumatra, Jawa, atau Sulawesi. Namun, tahukah Anda bahwa Kalimantan Timur memiliki potensi luar biasa pada varietas <strong>Coffea liberica</strong>?</p>
+                    <h4 class="font-bold text-coffee-900 text-lg mt-4">1. Adaptasi Sempurna di Tanah Borneo</h4>
+                    <p>Tanaman kopi Liberika memiliki ukuran pohon yang jauh lebih tinggi dan daun yang lebih lebar dibandingkan Arabika. Tanaman ini mampu tumbuh subur di dataran rendah dengan kondisi tanah gambut maupun tanah berpasir di wilayah Kutai Kartanegara hingga pesisir Kalimantan Timur.</p>
+                    <h4 class="font-bold text-coffee-900 text-lg mt-4">2. Profil Rasa Eksotis (Jackfruit & Cokelat)</h4>
+                    <p>Di <strong>Kopi Mahakam Roastery</strong>, biji kopi Liberika diproses secara <em>Natural Anaerobic</em> dan disangrai pada level <em>Medium</em>. Hasilnya adalah secangkir kopi dengan tingkat keasaman rendah, body yang tebal, serta aroma manis menyerupai buah nangka matang (jackfruit) berpadu dengan cokelat hitam.</p>
+                    <p>Bagi Anda yang ingin mencicipi kekayaan cita rasa lokal Kaltim, Liberika kemasan 250g tersedia di katalog kami dan sangat cocok diseduh menggunakan metode V60 maupun Tubruk modern.</p>
+                `
+            },
+            {
+                id: 'post-2',
+                title: 'Panduan Menyeduh V60 di Rumah untuk Pemula agar Rasa Seimbang',
+                category: 'Tips Penyeduhan',
+                tags: ['V60', 'ManualBrew', 'TipsKopi'],
+                date: '05 Desember 2026',
+                readTime: '5 Menit Baca',
+                image: 'https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=1000&q=80',
+                excerpt: 'Sering mendapati hasil seduhan V60 terlalu asam (under-extracted) atau terlalu pahit? Simak rasio air, suhu, dan teknik tuang dasar dari barista kami.',
+                content: `
+                    <p>Menyeduh kopi secara manual menggunakan dripper <strong>Hario V60</strong> adalah seni mengontrol ekstraksi. Banyak pemula merasa kesulitan mendapatkan rasa yang manis dan bersih (clean). Berikut adalah parameter dasar yang kami gunakan di bar Kopi Mahakam Roastery:</p>
+                    <ul class="list-disc pl-5 space-y-2 my-3">
+                        <li><strong>Rasio Kopi & Air (1:15):</strong> Gunakan 15 gram biji kopi untuk menghasilkan 225 ml air seduhan.</li>
+                        <li><strong>Ukuran Gilingan (Grind Size):</strong> Medium-fine (seperti tekstur garam dapur atau pasir pantai halus).</li>
+                        <li><strong>Suhu Air:</strong> 90°C – 92°C untuk kopi sangrai medium. Jika tidak punya termometer, diamkan air mendidih selama 45 detik sebelum menuang.</li>
+                    </ul>
+                    <h4 class="font-bold text-coffee-900 text-lg mt-4">Teknik Blooming & Tuangan Bertahap</h4>
+                    <p>Mulailah dengan menuang 30–40 ml air untuk membasahi seluruh bubuk kopi (<em>blooming</em>) selama 35 detik agar gas CO2 keluar. Setelah itu, lanjutkan tuangan melingkar secara perlahan dalam 2 tahap hingga mencapai 225 ml pada detik ke 02:15.</p>
+                `
+            },
+            {
+                id: 'post-3',
+                title: 'Grand Opening Ruang WFC Baru & Promo Mahasiswa di Kopi Mahakam Roastery',
+                category: 'Berita Kedai',
+                tags: ['WFCSamarinda', 'PromoMahasiswa', 'BeritaKedai'],
+                date: '28 November 2026',
+                readTime: '3 Menit Baca',
+                image: 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1000&q=80',
+                excerpt: 'Kabar gembira bagi mahasiswa dan pekerja remote di Samarinda! Kini tersedia area lantai 2 dengan meja luas, tambahan stopkontak, dan diskon 15% dengan KTM.',
+                content: `
+                    <p>Memahami tingginya kebutuhan mahasiswa teknik, desain, maupun pekerja jarak jauh (<em>remote worker</em>) akan tempat mengerjakan tugas dengan nyaman, <strong>Kopi Mahakam Roastery</strong> resmi membuka area ekspansi ruang WFC (Work From Cafe).</p>
+                    <h4 class="font-bold text-coffee-900 text-lg mt-4">Fasilitas Baru yang Tersedia:</h4>
+                    <ul class="list-disc pl-5 space-y-2 my-3">
+                        <li>Kapasitas tambahan 30 kursi ergonomis dengan pencahayaan fokus (4000K warm-white).</li>
+                        <li>Stopkontak listrik di setiap sisi meja untuk laptop dan perangkat gambar.</li>
+                        <li>Koneksi Wi-Fi dedicated 100 Mbps yang stabil untuk rapat daring maupun unggah berkas besar.</li>
+                    </ul>
+                    <p><strong>Promo Spesial Mahasiswa:</strong> Tunjukkan Kartu Tanda Mahasiswa (KTM) aktif saat memesan di kasir untuk mendapatkan potongan harga <strong>15%</strong> untuk seluruh menu minuman dan kudapan setiap hari Senin–Jumat pukul 09.00–17.00 WITA!</p>
+                `
+            },
+            {
+                id: 'post-4',
+                title: 'Resep Es Kopi Susu Gula Aren Ala Kedai yang Creamy & Seimbang',
+                category: 'Tips Penyeduhan',
+                tags: ['ResepKopi', 'Arabika', 'ManualBrew'],
+                date: '20 November 2026',
+                readTime: '4 Menit Baca',
+                image: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=1000&q=80',
+                excerpt: 'Ingin meracik Es Kopi Susu Tepian Mahakam sendiri di rumah menggunakan moka pot atau espresso maker rumahan? Ini takaran rahasianya.',
+                content: `
+                    <p>Es kopi susu gula aren tetap menjadi primadona bagi penikmat kopi di Indonesia. Kuncinya terletak pada keseimbangan antara kekuatan ekstrak kopi (agar tidak tenggelam oleh susu) dan aroma karamel alami dari gula aren.</p>
+                    <h4 class="font-bold text-coffee-900 text-lg mt-4">Bahan-bahan (Untuk 1 Gelas 16oz):</h4>
+                    <ul class="list-disc pl-5 space-y-2 my-3">
+                        <li>40 ml Double Espresso (gunakan <em>Arabika Mahakam House Blend</em>) atau 60 ml kopi pekat dari Moka Pot.</li>
+                        <li>110 ml Susu UHT Full Cream dingin.</li>
+                        <li>25 ml Sirup Gula Aren cair (rebus gula aren cetak dengan sedikit air dan daun pandan).</li>
+                        <li>Es batu kristal secukupnya.</li>
+                    </ul>
+                    <p>Tuangkan sirup gula aren di dasar gelas, masukkan es batu hingga penuh, tuang susu segar, lalu akhiri dengan menuangkan espresso hangat di bagian atas untuk menciptakan gradasi warna yang cantik.</p>
+                `
+            },
+            {
+                id: 'post-5',
+                title: 'Perbedaan Proses Natural, Honey, dan Full Washed pada Biji Kopi',
+                category: 'Varietas Kopi',
+                tags: ['Roasting', 'BijiKopiLokal', 'Arabika'],
+                date: '12 November 2026',
+                readTime: '6 Menit Baca',
+                image: 'https://images.unsplash.com/photo-1610632380989-680fe40816c6?auto=format&fit=crop&w=1000&q=80',
+                excerpt: 'Mengapa dua biji kopi dari kebun yang sama bisa memiliki rasa yang jauh berbeda? Jawabannya ada pada proses pascapanen sebelum biji disangrai.',
+                content: `
+                    <p>Saat membeli biji kopi kemasan di Kopi Mahakam Roastery, Anda akan melihat keterangan <em>Process</em> pada label kemasan. Proses pascapanen sangat memengaruhi karakter rasa akhir di cangkir Anda:</p>
+                    <p><strong>1. Full Washed (Proses Basah):</strong> Kulit buah ceri kopi dikupas dan lendirnya dicuci bersih dengan air sebelum dijemur. Menghasilkan kopi dengan karakter rasa yang bersih (clean), segar, dan keasaman yang cerah.</p>
+                    <p><strong>2. Honey Process:</strong> Kulit luar dikupas, namun sebagian lapisan lendir manis (mucilage) dibiarkan menempel saat biji dijemur. Memberikan rasa manis menyerupai madu dan body yang seimbang.</p>
+                    <p><strong>3. Natural Process:</strong> Buah ceri kopi utuh langsung dijemur di bawah sinar matahari tanpa dikupas terlebih dahulu. Proses fermentasi alami di dalam buah menghasilkan aroma buah-buahan tropis yang kuat dan manis kompleks.</p>
+                `
+            }
+        ];
+
+        // STATE APLIKASI
+        let currentPage = 'home';
+        let currentCatalogFilter = 'semua';
+        let currentBlogCategory = 'Semua';
+        let currentBlogTag = '';
+        let currentBlogSearch = '';
+        let cart = [];
+
+        // =====================================================================
+        // NAVIGASI SPA (SINGLE PAGE APPLICATION)
+        // =====================================================================
+        function navigateTo(pageId, subParam = null) {
+            currentPage = pageId;
+            
+            // Sembunyikan semua halaman
+            document.querySelectorAll('.page-section').forEach(sec => {
+                sec.classList.add('hidden');
+            });
+
+            // Tampilkan halaman tujuan
+            const target = document.getElementById(`page-${pageId}`);
+            if (target) {
+                target.classList.remove('hidden');
+            }
+
+            // Update active state navbar
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('nav-active');
+                if (btn.dataset.nav === pageId) {
+                    btn.classList.add('nav-active');
+                }
+            });
+
+            // Jika navigasi ke katalog dengan filter spesifik
+            if (pageId === 'katalog' && subParam) {
+                filterCatalog(subParam);
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('mobile-menu-icon');
+            menu.classList.toggle('hidden');
+            if (menu.classList.contains('hidden')) {
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            } else {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
+            }
+        }
+
+        // =====================================================================
+        // RENDER HOME (BESTSELLERS & LATEST POSTS)
+        // =====================================================================
+        function renderHomeSections() {
+            // Render 4 produk bestseller
+            const bestContainer = document.getElementById('home-bestsellers');
+            const bestItems = catalogData.filter(item => item.bestseller).slice(0, 4);
+            bestContainer.innerHTML = bestItems.map(item => `
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all border border-coffee-100 flex flex-col justify-between group">
+                    <div>
+                        <div class="relative h-48 overflow-hidden">
+                            <img src="${item.image}" onerror="this.src='https://placehold.co/600x400/2C1A12/FAF6F0?text=Kopi+Mahakam'" alt="${item.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-coffee-900/90 text-caramel-400 text-[11px] font-bold">
+                                ${item.typeLabel}
+                            </span>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-bold text-coffee-900 text-lg leading-snug mb-1">${item.name}</h3>
+                            <p class="text-xs text-caramel-600 font-semibold mb-2"><i class="fa-solid fa-sparkles mr-1"></i>${item.notes}</p>
+                            <p class="text-xs text-coffee-600 line-clamp-2">${item.desc}</p>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5 pt-2 flex items-center justify-between border-t border-coffee-50">
+                        <span class="font-bold text-coffee-900 text-base">${formatRupiah(item.price)}</span>
+                        <button onclick="addToCart('${item.id}')" class="px-3.5 py-2 rounded-xl bg-coffee-900 hover:bg-caramel-600 text-white text-xs font-semibold transition-colors flex items-center gap-1.5">
+                            <i class="fa-brands fa-whatsapp"></i>
+                            <span>Pesan</span>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            // Render 3 artikel terbaru
+            const postsContainer = document.getElementById('home-latest-posts');
+            const latestPosts = blogPostsData.slice(0, 3);
+            postsContainer.innerHTML = latestPosts.map(post => `
+                <article class="bg-coffee-50/60 rounded-2xl overflow-hidden border border-coffee-100 hover:shadow-lg transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-48 overflow-hidden">
+                            <img src="${post.image}" onerror="this.src='https://placehold.co/800x500/3E251A/FAF6F0?text=Artikel+Kopi'" alt="${post.title}" class="w-full h-full object-cover">
+                            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-caramel-500 text-white text-[11px] font-bold">
+                                ${post.category}
+                            </span>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-xs text-coffee-500 mb-2">${post.date} • ${post.readTime}</p>
+                            <h3 class="font-bold text-coffee-900 text-lg leading-snug mb-2 hover:text-caramel-600 cursor-pointer" onclick="openArticleModal('${post.id}')">${post.title}</h3>
+                            <p class="text-xs text-coffee-700 leading-relaxed line-clamp-3">${post.excerpt}</p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6">
+                        <button onclick="openArticleModal('${post.id}')" class="text-xs font-bold text-caramel-600 hover:text-coffee-900 flex items-center gap-1.5">
+                            <span>Baca Selengkapnya</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // =====================================================================
+        // RENDER GALERI PROFIL USAHA & LIGHTBOX
+        // =====================================================================
+        function renderGallery() {
+            const grid = document.getElementById('gallery-grid');
+            grid.innerHTML = galleryData.map((item, index) => `
+                <div onclick="openLightbox(${index})" class="group relative rounded-2xl overflow-hidden shadow-md cursor-pointer h-64 border border-coffee-100">
+                    <img src="${item.img}" onerror="this.src='https://placehold.co/800x600/2C1A12/FAF6F0?text=Galeri+Roastery'" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-coffee-950/90 via-coffee-950/30 to-transparent flex flex-col justify-end p-5">
+                        <span class="text-caramel-400 text-xs font-semibold mb-1"><i class="fa-solid fa-expand mr-1"></i> Klik untuk perbesar</span>
+                        <h4 class="text-white font-bold text-base leading-snug">${item.title}</h4>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openLightbox(index) {
+            const item = galleryData[index];
+            document.getElementById('lightbox-img').src = item.img;
+            document.getElementById('lightbox-title').textContent = item.title;
+            document.getElementById('lightbox-desc').textContent = item.desc;
+            document.getElementById('lightbox-modal').classList.remove('hidden');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox-modal').classList.add('hidden');
+        }
+
+        // =====================================================================
+        // RENDER KATALOG & MENU
+        // =====================================================================
+        function filterCatalog(category) {
+            currentCatalogFilter = category;
+            document.querySelectorAll('.cat-filter-btn').forEach(btn => {
+                if (btn.dataset.catBtn === category) {
+                    btn.classList.remove('bg-coffee-50', 'text-coffee-800');
+                    btn.classList.add('bg-coffee-900', 'text-white');
+                } else {
+                    btn.classList.remove('bg-coffee-900', 'text-white');
+                    btn.classList.add('bg-coffee-50', 'text-coffee-800');
+                }
+            });
+            renderCatalog();
+        }
+
+        function renderCatalog() {
+            const query = document.getElementById('catalog-search').value.toLowerCase();
+            const grid = document.getElementById('catalog-grid');
+
+            const filtered = catalogData.filter(item => {
+                const matchCat = currentCatalogFilter === 'semua' || item.type === currentCatalogFilter;
+                const matchSearch = item.name.toLowerCase().includes(query) || 
+                                    item.notes.toLowerCase().includes(query) || 
+                                    item.origin.toLowerCase().includes(query);
+                return matchCat && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-16 bg-white rounded-2xl border border-coffee-100">
+                        <i class="fa-solid fa-mug-hot text-4xl text-coffee-300 mb-3"></i>
+                        <p class="font-bold text-coffee-900">Produk tidak ditemukan</p>
+                        <p class="text-xs text-coffee-600 mt-1">Coba gunakan kata kunci pencarian yang berbeda.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(item => `
+                <div class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all border border-coffee-100 flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-56 overflow-hidden">
+                            <img src="${item.image}" onerror="this.src='https://placehold.co/800x600/2C1A12/FAF6F0?text=Produk+Kopi'" alt="${item.name}" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                            <div class="absolute top-3 left-3 flex gap-2">
+                                <span class="px-3 py-1 rounded-full bg-coffee-900/90 text-white text-xs font-semibold">${item.typeLabel}</span>
+                                ${item.bestseller ? '<span class="px-3 py-1 rounded-full bg-caramel-500 text-white text-xs font-bold">Terlaris</span>' : ''}
+                            </div>
+                        </div>
+                        <div class="p-6 space-y-3">
+                            <div>
+                                <p class="text-xs text-coffee-500 font-medium">${item.unit}</p>
+                                <h3 class="text-xl font-bold text-coffee-900 mt-0.5">${item.name}</h3>
+                            </div>
+                            <div class="bg-coffee-50 p-3 rounded-xl space-y-1 text-xs">
+                                <p><strong class="text-coffee-900">Asal / Bahan:</strong> <span class="text-coffee-700">${item.origin}</span></p>
+                                <p><strong class="text-coffee-900">Proses:</strong> <span class="text-coffee-700">${item.process}</span></p>
+                                <p><strong class="text-caramel-600">Tasting Notes:</strong> <span class="text-coffee-800 font-medium">${item.notes}</span></p>
+                            </div>
+                            <p class="text-xs text-coffee-600 leading-relaxed">${item.desc}</p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-3 border-t border-coffee-100 flex items-center justify-between gap-3">
+                        <div>
+                            <span class="text-[11px] text-coffee-500 block">Harga</span>
+                            <span class="font-bold text-lg text-coffee-900">${formatRupiah(item.price)}</span>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="addToCart('${item.id}')" class="px-3.5 py-2.5 rounded-xl bg-coffee-100 hover:bg-coffee-200 text-coffee-900 text-xs font-bold transition-colors" title="Tambah ke Keranjang WA">
+                                <i class="fa-solid fa-cart-plus"></i>
+                            </button>
+                            <button onclick="orderDirectWA('${item.id}')" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors flex items-center gap-1.5 shadow-sm">
+                                <i class="fa-brands fa-whatsapp text-sm"></i>
+                                <span>Pesan via WA</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // =====================================================================
+        // RENDER BLOG (DAFTAR POST, CATEGORY, TAGS, DAN MODAL BACA)
+        // =====================================================================
+        function initBlogSidebar() {
+            // Hitung jumlah post per kategori
+            const categories = ['Semua', 'Varietas Kopi', 'Tips Penyeduhan', 'Berita Kedai'];
+            const catListEl = document.getElementById('blog-categories-list');
+
+            catListEl.innerHTML = categories.map(cat => {
+                const count = cat === 'Semua' 
+                    ? blogPostsData.length 
+                    : blogPostsData.filter(p => p.category === cat).length;
+                const isActive = currentBlogCategory === cat;
+                return `
+                    <li>
+                        <button onclick="selectBlogCategory('${cat}')" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm transition-colors ${isActive ? 'bg-coffee-900 text-white font-semibold' : 'bg-coffee-50/70 hover:bg-coffee-100 text-coffee-800'}">
+                            <span>${cat}</span>
+                            <span class="text-xs px-2 py-0.5 rounded-full ${isActive ? 'bg-caramel-500 text-white' : 'bg-white text-coffee-700 border border-coffee-200'}">${count}</span>
+                        </button>
+                    </li>
+                `;
+            }).join('');
+
+            // Kumpulkan seluruh tag unik dari artikel
+            const allTags = new Set();
+            blogPostsData.forEach(post => post.tags.forEach(t => allTags.add(t)));
+            
+            const tagListEl = document.getElementById('blog-tags-list');
+            tagListEl.innerHTML = Array.from(allTags).map(tag => {
+                const isActive = currentBlogTag === tag;
+                return `
+                    <button onclick="selectBlogTag('${tag}')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${isActive ? 'bg-caramel-500 text-white shadow-sm' : 'bg-coffee-50 hover:bg-coffee-100 text-coffee-800 border border-coffee-200'}">
+                        #${tag}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectBlogCategory(cat) {
+            currentBlogCategory = cat;
+            initBlogSidebar();
+            renderBlogPosts();
+        }
+
+        function selectBlogTag(tag) {
+            currentBlogTag = (currentBlogTag === tag) ? '' : tag;
+            initBlogSidebar();
+            renderBlogPosts();
+        }
+
+        function handleBlogSearch() {
+            currentBlogSearch = document.getElementById('blog-search-input').value.toLowerCase();
+            renderBlogPosts();
+        }
+
+        function resetBlogFilters() {
+            currentBlogCategory = 'Semua';
+            currentBlogTag = '';
+            currentBlogSearch = '';
+            document.getElementById('blog-search-input').value = '';
+            initBlogSidebar();
+            renderBlogPosts();
+        }
+
+        function goToBlogCategory(cat) {
+            navigateTo('blog');
+            selectBlogCategory(cat);
+        }
+
+        function renderBlogPosts() {
+            const container = document.getElementById('blog-posts-list');
+            const statusBar = document.getElementById('blog-filter-status');
+            const statusLabel = document.getElementById('blog-filter-label');
+
+            // Update status filter bar
+            if (currentBlogCategory !== 'Semua' || currentBlogTag !== '' || currentBlogSearch !== '') {
+                statusBar.classList.remove('hidden');
+                let descParts = [];
+                if (currentBlogCategory !== 'Semua') descParts.push(`Kategori: <strong>${currentBlogCategory}</strong>`);
+                if (currentBlogTag !== '') descParts.push(`Tag: <strong>#${currentBlogTag}</strong>`);
+                if (currentBlogSearch !== '') descParts.push(`Pencarian: <strong>"${currentBlogSearch}"</strong>`);
+                statusLabel.innerHTML = `Filter Aktif — ${descParts.join(' | ')}`;
+            } else {
+                statusBar.classList.add('hidden');
+            }
+
+            const filteredPosts = blogPostsData.filter(post => {
+                const matchCat = currentBlogCategory === 'Semua' || post.category === currentBlogCategory;
+                const matchTag = currentBlogTag === '' || post.tags.includes(currentBlogTag);
+                const matchSearch = currentBlogSearch === '' || 
+                                    post.title.toLowerCase().includes(currentBlogSearch) || 
+                                    post.excerpt.toLowerCase().includes(currentBlogSearch);
+                return matchCat && matchTag && matchSearch;
+            });
+
+            if (filteredPosts.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white p-12 rounded-3xl text-center border border-coffee-100">
+                        <i class="fa-regular fa-newspaper text-4xl text-coffee-300 mb-3"></i>
+                        <h3 class="font-bold text-lg text-coffee-900">Tidak ada artikel yang sesuai filter</h3>
+                        <p class="text-xs text-coffee-600 mt-1 mb-4">Silakan pilih kategori atau tag lain untuk melihat artikel edukasi kami.</p>
+                        <button onclick="resetBlogFilters()" class="px-5 py-2.5 rounded-xl bg-coffee-900 text-white text-xs font-semibold">Tampilkan Semua Artikel</button>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filteredPosts.map(post => `
+                <article class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-lg transition-all border border-coffee-100">
+                    <div class="grid grid-cols-1 md:grid-cols-12">
+                        <div class="md:col-span-5 relative h-56 md:h-auto overflow-hidden">
+                            <img src="${post.image}" onerror="this.src='https://placehold.co/800x600/2C1A12/FAF6F0?text=Edukasi+Kopi'" alt="${post.title}" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                            <button onclick="selectBlogCategory('${post.category}')" class="absolute top-3 left-3 px-3 py-1 rounded-full bg-caramel-500 hover:bg-caramel-600 text-white text-xs font-bold shadow">
+                                ${post.category}
+                            </button>
+                        </div>
+                        <div class="md:col-span-7 p-6 sm:p-7 flex flex-col justify-between space-y-4">
+                            <div>
+                                <div class="flex flex-wrap items-center gap-3 text-xs text-coffee-500 mb-2">
+                                    <span><i class="fa-regular fa-calendar mr-1 text-caramel-600"></i>${post.date}</span>
+                                    <span>•</span>
+                                    <span><i class="fa-regular fa-user mr-1 text-caramel-600"></i>Muhammad Zulhisyam</span>
+                                </div>
+                                <h3 onclick="openArticleModal('${post.id}')" class="text-xl sm:text-2xl font-bold text-coffee-900 hover:text-caramel-600 cursor-pointer leading-snug mb-2.5">
+                                    ${post.title}
+                                </h3>
+                                <p class="text-sm text-coffee-700 leading-relaxed line-clamp-3">
+                                    ${post.excerpt}
+                                </p>
+                            </div>
+
+                            <div class="pt-3 border-t border-coffee-100 flex flex-wrap items-center justify-between gap-3">
+                                <div class="flex flex-wrap gap-1.5">
+                                    ${post.tags.map(t => `
+                                        <button onclick="selectBlogTag('${t}')" class="text-[11px] font-semibold px-2.5 py-1 rounded-md bg-coffee-50 hover:bg-coffee-100 text-coffee-700">
+                                            #${t}
+                                        </button>
+                                    `).join('')}
+                                </div>
+                                <button onclick="openArticleModal('${post.id}')" class="text-xs font-bold text-caramel-600 hover:text-coffee-900 inline-flex items-center gap-1.5">
+                                    <span>Baca Artikel</span>
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function openArticleModal(postId) {
+            const post = blogPostsData.find(p => p.id === postId);
+            if (!post) return;
+
+            document.getElementById('modal-article-img').src = post.image;
+            document.getElementById('modal-article-category').textContent = post.category;
+            document.getElementById('modal-article-date').textContent = post.date;
+            document.getElementById('modal-article-readtime').textContent = post.readTime;
+            document.getElementById('modal-article-title').textContent = post.title;
+            document.getElementById('modal-article-content').innerHTML = post.content;
+            
+            document.getElementById('modal-article-tags').innerHTML = post.tags.map(t => `
+                <button onclick="closeArticleModal(); selectBlogTag('${t}')" class="px-3 py-1 rounded-lg bg-coffee-100 hover:bg-caramel-500 hover:text-white text-coffee-800 text-xs font-semibold transition-colors">
+                    #${t}
+                </button>
+            `).join('');
+
+            document.getElementById('article-modal').classList.remove('hidden');
+        }
+
+        function closeArticleModal() {
+            document.getElementById('article-modal').classList.add('hidden');
+        }
+
+        // =====================================================================
+        // KERANJANG & PEMESANAN WHATSAPP OTOMATIS
+        // =====================================================================
+        function addToCart(itemId) {
+            const item = catalogData.find(p => p.id === itemId);
+            if (!item) return;
+
+            const existing = cart.find(c => c.id === itemId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...item, qty: 1 });
+            }
+
+            updateCartUI();
+            showToast(`"${item.name}" ditambahkan ke daftar pesanan WA.`);
+        }
+
+        function updateCartQty(itemId, delta) {
+            const idx = cart.findIndex(c => c.id === itemId);
+            if (idx === -1) return;
+
+            cart[idx].qty += delta;
+            if (cart[idx].qty <= 0) {
+                cart.splice(idx, 1);
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            document.getElementById('cart-badge').textContent = totalQty;
+
+            const container = document.getElementById('cart-items-container');
+            const totalEl = document.getElementById('cart-total-price');
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-16 text-coffee-500">
+                        <i class="fa-solid fa-basket-shopping text-4xl mb-3 text-coffee-300"></i>
+                        <p class="font-semibold text-coffee-800">Daftar pesanan masih kosong</p>
+                        <p class="text-xs mt-1">Pilih biji kopi atau menu kedai di halaman Katalog.</p>
+                    </div>
+                `;
+                totalEl.textContent = 'Rp 0';
+                return;
+            }
+
+            let grandTotal = 0;
+            container.innerHTML = cart.map(item => {
+                const subtotal = item.price * item.qty;
+                grandTotal += subtotal;
+                return `
+                    <div class="flex items-center justify-between gap-3 bg-coffee-50 p-3.5 rounded-2xl border border-coffee-100">
+                        <div class="flex-grow">
+                            <h5 class="font-bold text-sm text-coffee-900 leading-snug">${item.name}</h5>
+                            <p class="text-xs text-caramel-600 font-semibold mt-0.5">${formatRupiah(item.price)} x ${item.qty}</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="updateCartQty('${item.id}', -1)" class="w-7 h-7 rounded-lg bg-white border border-coffee-200 text-coffee-900 font-bold hover:bg-coffee-100">-</button>
+                            <span class="text-sm font-bold w-5 text-center">${item.qty}</span>
+                            <button onclick="updateCartQty('${item.id}', 1)" class="w-7 h-7 rounded-lg bg-white border border-coffee-200 text-coffee-900 font-bold hover:bg-coffee-100">+</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            totalEl.textContent = formatRupiah(grandTotal);
+        }
+
+        function toggleCartModal() {
+            document.getElementById('cart-modal').classList.toggle('hidden');
+        }
+
+        function orderDirectWA(itemId) {
+            const item = catalogData.find(p => p.id === itemId);
+            if (!item) return;
+
+            const message = `Halo Admin *Kopi Mahakam Roastery*, saya ingin memesan:\n\n• *${item.name}* (${item.typeLabel})\n• Harga: ${formatRupiah(item.price)}\n\nMohon info ketersediaan stok dan metode pembayarannya. Terima kasih!`;
+            const waUrl = `https://wa.me/6281254892026?text=${encodeURIComponent(message)}`;
+            window.open(waUrl, '_blank', 'noopener');
+        }
+
+        function checkoutViaWhatsApp() {
+            if (cart.length === 0) {
+                showToast('Pilih minimal 1 produk terlebih dahulu.');
+                return;
+            }
+
+            let lines = cart.map((item, idx) => `${idx + 1}. *${item.name}* (${item.qty}x) — ${formatRupiah(item.price * item.qty)}`);
+            const grandTotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            const message = `Halo Admin *Kopi Mahakam Roastery*, saya ingin memesan daftar berikut:\n\n${lines.join('\n')}\n\n*Estimasi Total: ${formatRupiah(grandTotal)}*\n\nMohon konfirmasi pesanan saya. Terima kasih!`;
+            const waUrl = `https://wa.me/6281254892026?text=${encodeURIComponent(message)}`;
+            window.open(waUrl, '_blank', 'noopener');
+        }
+
+        // =====================================================================
+        // FORMULIR KONTAK & RESERVASI
+        // =====================================================================
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('form-name').value;
+            const purpose = document.getElementById('form-purpose').value;
+            const schedule = document.getElementById('form-schedule').value || 'Tidak dicantumkan';
+
+            const box = document.getElementById('form-confirmation');
+            const detail = document.getElementById('form-confirmation-detail');
+            detail.textContent = `Atas nama ${name} | Keperluan: ${purpose} | Jadwal: ${schedule}. Tim kami akan segera menghubungi nomor WhatsApp Anda.`;
+            box.classList.remove('hidden');
+            showToast('Formulir berhasil dikirim!');
+        }
+
+        function sendContactToWA() {
+            const name = document.getElementById('form-name').value || 'Pelanggan';
+            const wa = document.getElementById('form-wa').value || '-';
+            const purpose = document.getElementById('form-purpose').value;
+            const schedule = document.getElementById('form-schedule').value || '-';
+            const msg = document.getElementById('form-message').value || 'Halo Kopi Mahakam Roastery!';
+
+            const text = `Halo *Kopi Mahakam Roastery*,\n\n*Nama:* ${name}\n*No. WA:* ${wa}\n*Keperluan:* ${purpose}\n*Jadwal/Orang:* ${schedule}\n*Pesan:* ${msg}`;
+            window.open(`https://wa.me/6281254892026?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+        }
+
+        // =====================================================================
+        // HELPER UTILITIES
+        // =====================================================================
+        function formatRupiah(angka) {
+            return 'Rp ' + angka.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast-notification');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+
+        // INISIALISASI SAAT HALAMAN DIMUAT
+        window.addEventListener('DOMContentLoaded', () => {
+            renderHomeSections();
+            renderGallery();
+            renderCatalog();
+            initBlogSidebar();
+            renderBlogPosts();
+            updateCartUI();
+        });
+    </script>
+</body>
+</html>
